@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rede Conveniada — Gestão de Dados da Educação | Franca</title>
+<style>
+:root{--navy:#102b46;--blue:#247fc4;--green:#269b78;--bg:#f3f6f9;--ink:#14243a;--muted:#68798b;--line:#e5ebf0}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+aside{position:fixed;inset:0 auto 0 0;width:238px;background:var(--navy);color:#fff;padding:18px 11px;z-index:5}
+.brand{padding:8px 12px 22px;border-bottom:1px solid #ffffff30;font-weight:700;line-height:1.25}.brand-title{font-size:17px;letter-spacing:.2px}.brand span{display:block;font-size:11px;opacity:.72;font-weight:normal;margin-top:4px}
+nav{margin-top:18px}nav button{width:100%;padding:11px 12px;text-align:left;background:none;border:0;color:white;border-radius:8px;cursor:pointer;font-size:13px;display:flex;align-items:center;gap:10px}nav button.active,nav button:hover{background:#167b70}
+.nav-icon{width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 20px;font-size:17px}
+main{margin-left:238px;padding:0 18px 34px}.top{min-height:86px;background:#fff;margin:0 -18px 14px;padding:10px 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}
+.header-brand{display:flex;align-items:center;gap:16px;min-width:0}.prefeitura-logo{height:62px;width:auto;object-fit:contain;filter:brightness(0) saturate(100%) invert(15%) sepia(35%) saturate(1850%) hue-rotate(174deg) brightness(91%) contrast(94%)}
+.header-divider{width:1px;height:54px;background:#d9e2ea}.institution{font-size:11px;margin:0 0 3px;letter-spacing:.3px}.sub{font-size:23px;font-weight:bold}.muted{color:var(--muted);font-size:11px}.header-status{text-align:right;font-size:12px;line-height:1.5}
+.filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 125px;gap:9px;margin-bottom:13px}.filter,.card,.kpi{background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 3px 14px #102b4610}
+.filter{padding:9px}.filter label{font-size:10px;font-weight:bold;display:block;margin-bottom:5px}.filter select{width:100%;padding:8px;border:1px solid #d7e0e8;border-radius:7px;background:white}
+.clear{border:0;border-radius:9px;background:#e7eef4;font-weight:bold;cursor:pointer}.page{display:none}.page.active{display:block}.head{margin:5px 2px 12px}.head h2{margin:0;font-size:20px}.head p{margin:5px 0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:12px}.kpi{padding:12px}.kpi small{color:var(--muted);font-size:12px}.kpi strong{display:block;font-size:26px;margin-top:5px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.card{padding:14px;min-width:0}.card h3{margin:0 0 12px;font-size:15px}
+.barrow{display:grid;grid-template-columns:95px minmax(0,1fr) auto;align-items:center;gap:8px;margin:13px 0}.barrow span:first-child{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar{height:13px;background:var(--green);border-radius:4px;min-width:2px}.barrow b{font-size:12px}
+.capacity-wrap{display:flex;align-items:center;justify-content:center;gap:18px;min-height:190px;flex-wrap:wrap}.donut{position:relative;width:145px;height:145px;border-radius:50%;background:conic-gradient(var(--green) calc(var(--pct)*1%),#e8eef2 0);display:grid;place-items:center}.donut:after{content:"";position:absolute;width:92px;height:92px;border-radius:50%;background:white}.donut strong{z-index:1;font-size:20px}.legend{font-size:12px;line-height:1.8}.legend b{font-size:15px}
+.table{overflow:auto;margin-top:10px}table{width:100%;border-collapse:collapse;font-size:12px}th{background:#edf2f6;padding:10px;text-align:left;white-space:nowrap;font-size:11px}td{padding:10px;border-top:1px solid #edf1f4}th:not(:first-child),td.num{text-align:center}
+.insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.insight{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}.insight b{font-size:14px}.insight p{font-size:13px;color:var(--muted);line-height:1.55}
+.source-badge{position:fixed;right:18px;bottom:14px;background:white;border:1px solid #dfe7ee;padding:7px 11px;border-radius:8px;font-size:11px;color:var(--muted);box-shadow:0 3px 12px #102b4612;z-index:20}.source-badge a{color:var(--blue);text-decoration:none;font-weight:bold}
+.status{padding:10px 12px;border-radius:8px;background:#fff8e9;border:1px solid #f0dfb5;color:#76551a;font-size:12px;margin:10px 0}.status.error{background:#fff0f0;border-color:#f1cccc;color:#8b2929}
+.mobile-menu-toggle,.mobile-menu-close,.mobile-menu-backdrop{display:none}
+@media(max-width:1050px){.grid{grid-template-columns:1fr 1fr}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.insights{grid-template-columns:1fr}}
+@media(max-width:760px){html,body{width:100%;overflow-x:hidden}aside{width:min(82vw,300px);transform:translateX(-105%);transition:transform .25s;z-index:50;overflow-y:auto;box-shadow:8px 0 28px #071b2d35}body.menu-open aside{transform:translateX(0)}.mobile-menu-close{display:block;position:absolute;right:10px;top:10px;background:#ffffff18;color:white;border:1px solid #ffffff55;border-radius:7px;font-size:22px}.mobile-menu-backdrop{display:block;position:fixed;inset:0;background:#08182880;z-index:49;opacity:0;visibility:hidden}.menu-open .mobile-menu-backdrop{opacity:1;visibility:visible}main{margin:0;width:100%;padding:0 12px 28px}.top{margin:0 -12px 12px;padding:12px;display:grid;grid-template-columns:42px 1fr;gap:10px}.mobile-menu-toggle{display:block;width:42px;height:42px;border:1px solid #dce5ed;border-radius:9px;background:#f5f8fb;font-size:22px}.header-brand{gap:9px}.prefeitura-logo{height:42px;max-width:74px}.header-divider{height:38px}.institution{font-size:9px}.sub{font-size:17px}.header-status{grid-column:2;text-align:left}.filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.clear{grid-column:1/-1;min-height:40px}.kpis{gap:8px}.kpi{padding:10px}.kpi strong{font-size:22px}.grid{grid-template-columns:1fr}.card{padding:12px}.table table{min-width:680px}.source-badge{position:static;width:max-content;max-width:100%;margin:12px auto 0}.head h2{font-size:19px}}
+</style>
+</head>
+<body>
+<aside>
+<button id="mobileMenuClose" class="mobile-menu-close" aria-label="Fechar menu">×</button>
+<div class="brand"><div class="brand-title">REDE CONVENIADA</div><span>Secretaria Municipal de Educação</span></div>
+<nav>
+<button data-page="overview" class="active"><span class="nav-icon">⌂</span>Visão Geral</button>
+<button data-page="units"><span class="nav-icon">▦</span>Creches Parceiras</button>
+<button data-page="stages"><span class="nav-icon">▥</span>Etapas de Atendimento</button>
+<button data-page="regions"><span class="nav-icon">⌖</span>Regiões</button>
+<button data-page="capacity"><span class="nav-icon">◉</span>Capacidade e Vagas</button>
+<button data-page="about"><span class="nav-icon">ⓘ</span>Sobre</button>
+</nav></aside>
+<div class="mobile-menu-backdrop" id="backdrop"></div>
+<main>
+<div class="source-badge">Fonte: <a id="sourceLink" href="https://docs.google.com/spreadsheets/d/1TYo2lD3DFncH1SrpAokS7hQr7E10sq0NpgPAk8Otbw4/edit" target="_blank" rel="noopener">Google Sheets · data_geral_conv</a></div>
+<header class="top">
+<button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Abrir menu">☰</button>
+<div class="header-brand"><img class="prefeitura-logo" src="https://www3.franca.sp.gov.br/images/8fa208a68514fba96a55c7d397862c8b.png" alt="Prefeitura de Franca"><div class="header-divider"></div><div><h1 class="institution">SECRETARIA MUNICIPAL DE EDUCAÇÃO</h1><div class="sub">Gestão de Dados — Rede Conveniada</div><div class="muted">Planejamento e acompanhamento da Educação Infantil</div></div></div>
+<div class="header-status"><b id="baseStatus">Conectando à base...</b><div class="muted">Atualização conforme a planilha de origem</div></div>
+</header>
+<div class="filters" id="filters">
+<div class="filter"><label for="fyear">Ano</label><select id="fyear"><option value="">Todos</option></select></div>
+<div class="filter"><label for="fregion">Região</label><select id="fregion"><option value="">Todas</option></select></div>
+<div class="filter"><label for="fschool">Creche parceira</label><select id="fschool"><option value="">Todas</option></select></div>
+<div class="filter"><label for="fstage">Etapa</label><select id="fstage"><option value="">Todas</option></select></div>
+<button class="clear" id="clear">↺ Limpar filtros</button>
+</div>
+<div id="loadMessage" class="status">Aguardando conexão com o Apps Script. Configure a URL da implantação no início do código JavaScript.</div>
+<section class="page active" id="overview">
+<div class="head"><h2>Visão Geral</h2><p class="muted">Panorama consolidado das matrículas e da oferta na Rede Conveniada.</p></div>
+<div class="kpis" id="overviewKpis"></div>
+<div class="grid">
+<div class="card"><h3>Matrículas por Etapa</h3><div id="overviewStages"></div></div>
+<div class="card"><h3>Capacidade e Ocupação</h3><div id="overviewCapacity"></div></div>
+<div class="card"><h3>Matrículas por Região</h3><div id="overviewRegions"></div></div>
+</div>
+<div class="card table"><h3>Resumo por Creche Parceira</h3><table><thead><tr><th>Unidade</th><th>Região</th><th>Matrículas</th><th>Capacidade informada</th><th>Saldo estimado</th><th>Ocupação</th></tr></thead><tbody id="overviewTable"></tbody></table></div>
+</section>
+<section class="page" id="units">
+<div class="head"><h2>Creches Parceiras</h2><p class="muted">Selecione uma unidade para consultar sua composição de matrículas e capacidade.</p></div>
+<div class="card"><label for="unitSelect"><b>CRECHE PARCEIRA</b></label><select id="unitSelect" style="width:100%;padding:10px;margin-top:8px;border:1px solid #d7e0e8;border-radius:7px"><option value="">Selecione uma unidade...</option></select></div>
+<div class="kpis" id="unitKpis" style="margin-top:10px"></div>
+<div class="grid"><div class="card"><h3>Matrículas por Etapa</h3><div id="unitStages"></div></div><div class="card"><h3>Capacidade por Etapa</h3><div id="unitCapStages"></div></div><div class="card"><h3>Educação Especial</h3><div id="unitSpecial"></div></div></div>
+<div class="card table"><h3>Detalhamento dos registros</h3><table><thead><tr><th>Etapa</th><th>Tipo de Ensino</th><th>Turma</th><th>Nº Classe</th><th>Matrículas</th><th>Capacidade</th><th>Educação Especial</th></tr></thead><tbody id="unitTable"></tbody></table></div>
+</section>
+<section class="page" id="stages">
+<div class="head"><h2>Etapas de Atendimento</h2><p class="muted">Distribuição das matrículas e da capacidade informada por agrupamento.</p></div>
+<div class="kpis" id="stageKpis"></div>
+<div class="grid"><div class="card"><h3>Matrículas por Etapa</h3><div id="stageStudents"></div></div><div class="card"><h3>Capacidade por Etapa</h3><div id="stageCapacity"></div></div><div class="card"><h3>Distribuição por Região</h3><div id="stageRegions"></div></div></div>
+<div class="card table"><h3>Resumo por Etapa</h3><table><thead><tr><th>Etapa</th><th>Unidades</th><th>Registros</th><th>Matrículas</th><th>Capacidade</th><th>Saldo estimado</th><th>Ocupação</th></tr></thead><tbody id="stageTable"></tbody></table></div>
+</section>
+<section class="page" id="regions">
+<div class="head"><h2>Regiões</h2><p class="muted">Distribuição territorial das unidades, matrículas e capacidade.</p></div>
+<div class="kpis" id="regionKpis"></div>
+<div class="grid"><div class="card"><h3>Matrículas por Região</h3><div id="regionStudents"></div></div><div class="card"><h3>Unidades por Região</h3><div id="regionUnits"></div></div><div class="card"><h3>Capacidade por Região</h3><div id="regionCapacity"></div></div></div>
+<div class="card table"><h3>Resumo regional</h3><table><thead><tr><th>Região</th><th>Unidades</th><th>Matrículas</th><th>Capacidade</th><th>Saldo estimado</th><th>Ocupação</th></tr></thead><tbody id="regionTable"></tbody></table></div>
+</section>
+<section class="page" id="capacity">
+<div class="head"><h2>Capacidade e Vagas</h2><p class="muted">Comparação entre matrículas e capacidade registrada na base.</p></div>
+<div class="kpis" id="capacityKpis"></div>
+<div class="grid"><div class="card"><h3>Saldo estimado por Etapa</h3><div id="capacityStages"></div></div><div class="card"><h3>Saldo estimado por Região</h3><div id="capacityRegions"></div></div><div class="card"><h3>Ocupação por Unidade</h3><div id="capacityUnits"></div></div></div>
+<div class="card table"><h3>Unidades — capacidade e ocupação</h3><table><thead><tr><th>Unidade</th><th>Região</th><th>Matrículas</th><th>Capacidade</th><th>Saldo estimado</th><th>Ocupação</th></tr></thead><tbody id="capacityTable"></tbody></table></div>
+<div class="status">Atenção: o saldo exibido é uma estimativa calculada pela diferença entre capacidade informada e matrículas. Não representa necessariamente vagas oficialmente disponíveis ou autorizadas.</div>
+</section>
+<section class="page" id="about">
+<div class="head"><h2>Sobre a ferramenta</h2><p class="muted">Informações sobre a fonte e os critérios de leitura dos dados.</p></div>
+<div class="insights"><div class="insight"><b>Fonte de dados</b><p>Informações consolidadas na aba <b>data_geral_conv</b> da planilha de acompanhamento da Rede Conveniada.</p></div><div class="insight"><b>Atualização</b><p>Os indicadores são carregados diretamente da planilha por meio do Google Apps Script.</p></div><div class="insight"><b>Critério de cálculo</b><p>Campos numéricos com anotações textuais são desconsiderados nos somatórios. O dado original não é alterado.</p></div></div>
+</section>
+</main>
+<script>
+// 1) Cole aqui a URL /exec da implantação do Apps Script da Rede Conveniada.
+const APPS_SCRIPT_URL = 'COLE_AQUI_A_URL_DO_APPS_SCRIPT';
+const SPREADSHEET_ID = '1TYo2lD3DFncH1SrpAokS7hQr7E10sq0NpgPAk8Otbw4';
+const $ = id => document.getElementById(id);
+const fmt = new Intl.NumberFormat('pt-BR');
+const n = v => fmt.format(Math.round(Number(v)||0));
+const pct = v => (Number.isFinite(v)?v:0).toFixed(1).replace('.',',')+'%';
+const esc = v => String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let DATA = [];
+const STAGE_ORDER = ['B1','B2','M1','M2','Fase 1','Fase 2'];
+function numeric(v){
+ if(typeof v==='number' && Number.isFinite(v)) return v;
+ if(v===null || v===undefined || String(v).trim()==='') return null;
+ const s=String(v).trim().replace(/\s/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.');
+ if(!/^-?\d+(\.\d+)?$/.test(s)) return null;
+ const x=Number(s); return Number.isFinite(x)?x:null;
+}
+function clean(v){const s=String(v??'').trim();return s==='#N/A'?'':s}
+function normalizeRows(raw){
+ if(!Array.isArray(raw)||!raw.length) throw new Error('A API não retornou uma matriz de dados.');
+ const headers=raw[0].map(v=>String(v??'').trim());
+ const required=['Escola','Região','Etapa','Alunos','Capacidade'];
+ const missing=required.filter(h=>!headers.includes(h));
+ if(missing.length) throw new Error('Colunas não encontradas: '+missing.join(', '));
+ return raw.slice(1).map(row=>{
+  const d={};headers.forEach((h,i)=>d[h]=row[i]??'');
+  d.Ano=clean(d.Ano);d.Escola=clean(d.Escola);d.Região=clean(d.Região);d.Etapa=clean(d.Etapa);
+  d['Tipo de Ensino']=clean(d['Tipo de Ensino']);d.Turma=clean(d.Turma);d['Nº Classe']=clean(d['Nº Classe']);
+  d._alunos=numeric(d.Alunos);d._cap=numeric(d.Capacidade);d._especial=numeric(d['Educação Especial']);
+  return d;
+ }).filter(d=>d.Escola && d.Escola!=='#N/A' && (d.Etapa || d._alunos!==null || d._cap!==null || d._especial!==null || d.Turma || d['Nº Classe']));
+}
+function loadData(){
+ return new Promise((resolve,reject)=>{
+  if(!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('COLE_AQUI')) return reject(new Error('Configure a constante APPS_SCRIPT_URL com a URL /exec da API da Rede Conveniada.'));
+  const cb='redeConvCallback_'+Date.now(),script=document.createElement('script');let done=false;
+  const timer=setTimeout(()=>finish(new Error('Tempo esgotado ao consultar o Apps Script.')),20000);
+  function finish(err,data){if(done)return;done=true;clearTimeout(timer);try{delete window[cb]}catch(e){}script.remove();err?reject(err):resolve(data)}
+  window[cb]=data=>Array.isArray(data)?finish(null,data):finish(new Error('Resposta inválida do Apps Script.'));
+  script.onerror=()=>finish(new Error('Não foi possível carregar a API. Confira a implantação e o acesso.'));
+  script.src=APPS_SCRIPT_URL+'?callback='+encodeURIComponent(cb)+'&_='+Date.now();document.head.appendChild(script);
+ });
+}
+function filtered(){
+ return DATA.filter(d=>(!$('fyear').value||String(d.Ano)===$('fyear').value)&&(!$('fregion').value||d.Região===$('fregion').value)&&(!$('fschool').value||d.Escola===$('fschool').value)&&(!$('fstage').value||d.Etapa===$('fstage').value));
+}
+function sum(a,key){return a.reduce((s,d)=>s+(d[key]??0),0)}
+function metrics(a){
+ const alunos=sum(a,'_alunos'),cap=sum(a,'_cap'),especial=sum(a,'_especial');
+ return {alunos,cap,especial,saldo:cap-alunos,ocup:cap>0?alunos/cap*100:0,unidades:new Set(a.map(d=>d.Escola)).size,registros:a.length};
+}
+function group(a,key){
+ const g={};a.forEach(d=>{const k=d[key]||'Não informado';g[k]??={rows:[],alunos:0,cap:0,especial:0,unidades:new Set()};g[k].rows.push(d);g[k].alunos+=d._alunos??0;g[k].cap+=d._cap??0;g[k].especial+=d._especial??0;g[k].unidades.add(d.Escola)});return g;
+}
+function orderedKeys(g,order){const keys=Object.keys(g);return order?order.filter(k=>g[k]).concat(keys.filter(k=>!order.includes(k)).sort()):keys.sort((a,b)=>g[b].alunos-g[a].alunos)}
+function kpi(label,value){return `<div class="kpi"><small>${label}</small><strong>${value}</strong></div>`}
+function barChart(id,g,key='alunos',order){
+ const entries=orderedKeys(g,order).map(k=>[k,g[k][key]]),max=Math.max(1,...entries.map(x=>x[1]));
+ $(id).innerHTML=entries.length?entries.map(([k,v])=>`<div class="barrow"><span title="${esc(k)}">${esc(k)}</span><div class="bar" style="width:${Math.max(v/max*100,v>0?1:0)}%"></div><b>${n(v)}</b></div>`).join(''):'<p class="muted">Sem dados para os filtros selecionados.</p>';
+}
+function tableRows(g,order,firstLabel){
+ return orderedKeys(g,order).map(k=>{const x=g[k],ocup=x.cap?x.alunos/x.cap*100:0;return `<tr><td>${esc(k)}</td><td class="num">${n(x.unidades.size)}</td><td class="num">${n(x.rows.length)}</td><td class="num">${n(x.alunos)}</td><td class="num">${n(x.cap)}</td><td class="num">${n(x.cap-x.alunos)}</td><td class="num">${pct(ocup)}</td></tr>`}).join('');
+}
+function fillFilters(){
+ const specs=[['fyear','Ano'],['fregion','Região'],['fschool','Escola'],['fstage','Etapa']];
+ specs.forEach(([id,key])=>{const old=$(id).value;let vals=[...new Set(DATA.map(d=>d[key]).filter(Boolean))];if(key==='Etapa')vals=orderedKeys(group(DATA,key),STAGE_ORDER);else vals.sort((a,b)=>String(a).localeCompare(String(b),'pt-BR'));$(id).innerHTML=`<option value="">${key==='Ano'||key==='Região'||key==='Etapa'?'Todos':'Todas'}</option>`+vals.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');if(vals.includes(old))$(id).value=old;});
+}
+function overview(){
+ const a=filtered(),m=metrics(a),gStage=group(a,'Etapa'),gRegion=group(a,'Região'),gUnit=group(a,'Escola');
+ $('overviewKpis').innerHTML=[kpi('Unidades parceiras',n(m.unidades)),kpi('Matrículas',n(m.alunos)),kpi('Capacidade informada',n(m.cap)),kpi('Ocupação calculada',pct(m.ocup))].join('');
+ barChart('overviewStages',gStage,'alunos',STAGE_ORDER);barChart('overviewRegions',gRegion);
+ $('overviewCapacity').innerHTML=`<div class="capacity-wrap"><div class="donut" style="--pct:${Math.max(0,Math.min(100,m.ocup))}"><strong>${pct(m.ocup)}</strong></div><div class="legend">Matrículas: <b>${n(m.alunos)}</b><br>Capacidade: <b>${n(m.cap)}</b><br>Saldo estimado: <b>${n(m.saldo)}</b></div></div>`;
+ $('overviewTable').innerHTML=Object.keys(gUnit).sort((a,b)=>a.localeCompare(b,'pt-BR')).map(k=>{const x=gUnit[k],oc=x.cap?x.alunos/x.cap*100:0,regs=[...new Set(x.rows.map(d=>d.Região).filter(Boolean))];return `<tr><td>${esc(k)}</td><td>${esc(regs.join(', ')||'Não informado')}</td><td class="num">${n(x.alunos)}</td><td class="num">${n(x.cap)}</td><td class="num">${n(x.cap-x.alunos)}</td><td class="num">${pct(oc)}</td></tr>`}).join('');
+}
+function unitPage(){
+ const a=filtered(),names=[...new Set(DATA.map(d=>d.Escola))].sort((x,y)=>x.localeCompare(y,'pt-BR')),sel=$('unitSelect');
+ if(!sel.dataset.ready){sel.innerHTML='<option value="">Selecione uma unidade...</option>'+names.map(x=>`<option>${esc(x)}</option>`).join('');sel.dataset.ready='1';}
+ const chosen=sel.value||$('fschool').value;
+ if(!chosen){$('unitKpis').innerHTML=[kpi('Matrículas','—'),kpi('Capacidade','—'),kpi('Saldo estimado','—'),kpi('Ocupação','—')].join('');['unitStages','unitCapStages','unitSpecial'].forEach(id=>$(id).innerHTML='<p class="muted">Selecione uma creche parceira.</p>');$('unitTable').innerHTML='<tr><td colspan="7">Selecione uma unidade para consultar os registros.</td></tr>';return;}
+ if(sel.value!==chosen)sel.value=chosen;
+ const rows=a.filter(d=>d.Escola===chosen),m=metrics(rows),g=group(rows,'Etapa');
+ $('unitKpis').innerHTML=[kpi('Matrículas',n(m.alunos)),kpi('Capacidade informada',n(m.cap)),kpi('Saldo estimado',n(m.saldo)),kpi('Ocupação',pct(m.ocup))].join('');
+ barChart('unitStages',g,'alunos',STAGE_ORDER);barChart('unitCapStages',g,'cap',STAGE_ORDER);
+ $('unitSpecial').innerHTML=`<div class="capacity-wrap"><div class="legend">Alunos identificados em Educação Especial<br><b>${n(m.especial)}</b></div></div>`;
+ $('unitTable').innerHTML=rows.map(d=>`<tr><td>${esc(d.Etapa)}</td><td>${esc(d['Tipo de Ensino'])}</td><td>${esc(d.Turma)}</td><td>${esc(d['Nº Classe'])}</td><td class="num">${d._alunos===null?'—':n(d._alunos)}</td><td class="num">${d._cap===null?'—':n(d._cap)}</td><td class="num">${d._especial===null?'—':n(d._especial)}</td></tr>`).join('');
+}
+function stagesPage(){
+ const a=filtered(),m=metrics(a),g=group(a,'Etapa'),r=group(a,'Região');
+ $('stageKpis').innerHTML=[kpi('Etapas identificadas',n(Object.keys(g).length)),kpi('Matrículas',n(m.alunos)),kpi('Unidades',n(m.unidades)),kpi('Capacidade informada',n(m.cap))].join('');
+ barChart('stageStudents',g,'alunos',STAGE_ORDER);barChart('stageCapacity',g,'cap',STAGE_ORDER);barChart('stageRegions',r);
+ $('stageTable').innerHTML=orderedKeys(g,STAGE_ORDER).map(k=>{const x=g[k];return `<tr><td>${esc(k)}</td><td class="num">${n(x.unidades.size)}</td><td class="num">${n(x.rows.length)}</td><td class="num">${n(x.alunos)}</td><td class="num">${n(x.cap)}</td><td class="num">${n(x.cap-x.alunos)}</td><td class="num">${pct(x.cap?x.alunos/x.cap*100:0)}</td></tr>`}).join('');
+}
+function regionsPage(){
+ const a=filtered(),m=metrics(a),g=group(a,'Região');
+ $('regionKpis').innerHTML=[kpi('Regiões identificadas',n(Object.keys(g).length)),kpi('Unidades',n(m.unidades)),kpi('Matrículas',n(m.alunos)),kpi('Capacidade',n(m.cap))].join('');
+ barChart('regionStudents',g,'alunos');const unitG={};Object.entries(g).forEach(([k,v])=>unitG[k]={...v,alunos:v.unidades.size});barChart('regionUnits',unitG);barChart('regionCapacity',g,'cap');
+ $('regionTable').innerHTML=Object.keys(g).sort().map(k=>{const x=g[k];return `<tr><td>${esc(k)}</td><td class="num">${n(x.unidades.size)}</td><td class="num">${n(x.alunos)}</td><td class="num">${n(x.cap)}</td><td class="num">${n(x.cap-x.alunos)}</td><td class="num">${pct(x.cap?x.alunos/x.cap*100:0)}</td></tr>`}).join('');
+}
+function capacityPage(){
+ const a=filtered(),m=metrics(a),gs=group(a,'Etapa'),gr=group(a,'Região'),gu=group(a,'Escola');
+ $('capacityKpis').innerHTML=[kpi('Matrículas',n(m.alunos)),kpi('Capacidade informada',n(m.cap)),kpi('Saldo estimado',n(m.saldo)),kpi('Ocupação calculada',pct(m.ocup))].join('');
+ const saldoG={};Object.entries(gs).forEach(([k,v])=>saldoG[k]={...v,alunos:v.cap-v.alunos});const saldoR={};Object.entries(gr).forEach(([k,v])=>saldoR[k]={...v,alunos:v.cap-v.alunos});
+ barChart('capacityStages',saldoG,'alunos',STAGE_ORDER);barChart('capacityRegions',saldoR);
+ const occ=Object.entries(gu).map(([k,v])=>[k,v.cap?v.alunos/v.cap*100:0]).sort((a,b)=>b[1]-a[1]);const max=Math.max(1,...occ.map(x=>x[1]));
+ $('capacityUnits').innerHTML=occ.map(([k,v])=>`<div class="barrow"><span title="${esc(k)}">${esc(k)}</span><div class="bar" style="width:${Math.max(v/max*100,v>0?1:0)}%"></div><b>${pct(v)}</b></div>`).join('');
+ $('capacityTable').innerHTML=Object.keys(gu).sort().map(k=>{const x=gu[k],reg=[...new Set(x.rows.map(d=>d.Região).filter(Boolean))].join(', ');return `<tr><td>${esc(k)}</td><td>${esc(reg)}</td><td class="num">${n(x.alunos)}</td><td class="num">${n(x.cap)}</td><td class="num">${n(x.cap-x.alunos)}</td><td class="num">${pct(x.cap?x.alunos/x.cap*100:0)}</td></tr>`}).join('');
+}
+function render(page){if(page==='overview')overview();if(page==='units')unitPage();if(page==='stages')stagesPage();if(page==='regions')regionsPage();if(page==='capacity')capacityPage();}
+function closeMenu(){document.body.classList.remove('menu-open')}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===b.dataset.page));closeMenu();render(b.dataset.page)}));
+['fyear','fregion','fschool','fstage'].forEach(id=>$(id).addEventListener('change',()=>{if(id==='fschool')$('unitSelect').value=$('fschool').value;render(document.querySelector('.page.active').id)}));
+$('clear').onclick=()=>{['fyear','fregion','fschool','fstage'].forEach(id=>$(id).value='');$('unitSelect').value='';render(document.querySelector('.page.active').id)};
+$('unitSelect').addEventListener('change',()=>{ $('fschool').value=$('unitSelect').value;render('units')});
+$('mobileMenuToggle').onclick=()=>document.body.classList.add('menu-open');$('mobileMenuClose').onclick=closeMenu;$('backdrop').onclick=closeMenu;
+async function init(){
+ try{const raw=await loadData();DATA=normalizeRows(raw);if(!DATA.length)throw new Error('A API respondeu, mas não há registros válidos com unidade preenchida.');fillFilters();$('baseStatus').textContent=`${n(DATA.length)} registros • ${n(new Set(DATA.map(d=>d.Escola)).size)} unidades`;$('loadMessage').style.display='none';render('overview');}
+ catch(e){$('baseStatus').textContent='Falha ao carregar a base';$('loadMessage').className='status error';$('loadMessage').textContent=e.message;}
+}
+init();
+</script>
+</body></html>
